@@ -1,3 +1,4 @@
+from google.cloud import logging as cloud_logging
 import os
 import sys
 
@@ -14,8 +15,11 @@ import uvicorn
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+# Initialize Cloud Logging
+logging_client = cloud_logging.Client()
+logging_client.setup_logging()
+import logging
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Election Assistant API")
 
@@ -35,14 +39,14 @@ model = None
 @app.on_event("startup")
 async def startup_event():
     global model
-    print("Backend starting up...")
+    logger.info("Backend starting up...")
     try:
         model = init_assistant()
-        print("AI model initialized successfully.")
+        logger.info("AI model initialized successfully.")
     except Exception as e:
-        print(f"CRITICAL: Failed to initialize AI model: {e}")
+        logger.error(f"CRITICAL: Failed to initialize AI model: {e}")
         import traceback
-        traceback.print_exc()
+        logger.error(traceback.format_exc())
 
 class QueryRequest(BaseModel):
     # Security: Limit input length to prevent prompt injection or resource exhaustion
@@ -57,7 +61,7 @@ async def ask_assistant(request: QueryRequest):
         answer = get_election_info(model, request.prompt)
         return {"answer": answer}
     except Exception as e:
-        print(f"Backend Error: {e}")
+        logger.error(f"Backend Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/health")

@@ -40,7 +40,9 @@ const App = () => {
   };
 
   return (
-    <main className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 20px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <>
+    <a href="#main-content" className="skip-link">Skip to Content</a>
+    <main id="main-content" className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 20px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="animate-fade-in" style={{ marginBottom: '40px', textAlign: 'center' }}>
         <h1 style={{ fontSize: '3.5rem', fontWeight: 800, background: 'linear-gradient(to right, #6366f1, #ec4899)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           Election Assistant
@@ -96,6 +98,7 @@ const App = () => {
         <ElectionTimeline />
       </section>
     </main>
+    </>
   );
 };
 

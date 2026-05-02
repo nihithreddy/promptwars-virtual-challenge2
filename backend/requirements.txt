@@ -1,6 +1,7 @@
 fastapi
 uvicorn
 pydantic
+google-cloud-logging
 google-cloud-secret-manager
 google-cloud-aiplatform
 pytest==8.1.1
