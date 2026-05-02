@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+google-cloud-secret-manager
+google-cloud-aiplatform
+pytest
+pytest-cov
+httpx
+python-dotenv
