@@ -45,8 +45,8 @@ async def startup_event():
         traceback.print_exc()
 
 class QueryRequest(BaseModel):
-    # Security: Limit input length and complexity
-    prompt: constr(min_length=3, max_length=500)
+    # Security: Limit input length to prevent prompt injection or resource exhaustion
+    prompt: constr(min_length=3, max_length=1000, strip_whitespace=True)
 
 @app.post("/ask")
 async def ask_assistant(request: QueryRequest):

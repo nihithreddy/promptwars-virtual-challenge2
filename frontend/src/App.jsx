@@ -40,15 +40,15 @@ const App = () => {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 20px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <main className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 20px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="animate-fade-in" style={{ marginBottom: '40px', textAlign: 'center' }}>
         <h1 style={{ fontSize: '3.5rem', fontWeight: 800, background: 'linear-gradient(to right, #6366f1, #ec4899)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           Election Assistant
         </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginTop: '10px' }}>Interactive guide to understanding the democratic process</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginTop: '10px' }}>Interactive guide to understanding the Indian democratic process</p>
       </header>
 
-      <div className="glass-card animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', height: '500px' }}>
+      <section className="glass-card animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', height: '500px' }} aria-label="Chat Interface">
         <div className="scroll-container" ref={scrollRef} style={{ flex: 1, padding: '30px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {messages.map((m, i) => (
             <div key={i} style={{ 
@@ -74,6 +74,7 @@ const App = () => {
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSend()}
             placeholder="Ask about voter registration, timelines, or steps..."
+            aria-label="Ask a question"
             style={{ 
               flex: 1, 
               background: 'rgba(255,255,255,0.05)', 
@@ -89,12 +90,12 @@ const App = () => {
             Send
           </button>
         </div>
-      </div>
+      </section>
 
-      <div className="animate-fade-in" style={{ marginTop: '40px' }}>
+      <section className="animate-fade-in" style={{ marginTop: '40px' }} aria-label="Election Timeline">
         <ElectionTimeline />
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 
